@@ -1,0 +1,32 @@
+To help you host this application, I have made two critical changes to make your code "production-ready":
+
+Backend (
+backend/src/index.js
+): Updated to use the server's assigned port (process.env.PORT) instead of always forcing port 3001.
+Frontend (
+frontend/services/api.ts
+): Updated to look for an environment variable NEXT_PUBLIC_API_URL instead of always connecting to localhost.
+How to Host (Deployment Guide)
+Since you have a separate Frontend (Next.js) and Backend (Node.js), you normally host them as two separate services.
+
+Option 1: The Easiest Way (Vercel + Render)
+Step 1: Deploy Backend (Node.js) to Render.com (free)
+
+Push your code to GitHub.
+Go to Render.com and create a new Web Service.
+Connect your GitHub repo.
+Set the Root Directory to backend.
+Set the Build Command to npm install.
+Set the Start Command to node src/index.js.
+Click Deploy. Render will give you a public URL (e.g., https://smart-fashion-api.onrender.com).
+Step 2: Deploy Frontend (Next.js) to Vercel (free)
+
+Go to Vercel.com and add a New Project.
+Connect your GitHub repo.
+Set the Root Directory to frontend.
+Open the Environment Variables section.
+Add a new variable:
+Name: NEXT_PUBLIC_API_URL
+Value: https://smart-fashion-api.onrender.com (The URL you got from step 1).
+Click Deploy.
+Once deployed, your live website will connect to your live backend! 🚀
